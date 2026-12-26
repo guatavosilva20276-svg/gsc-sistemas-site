@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
-Sitemap: https://clinquant-lokum-ff281e.netlify.app/sitemap.xml
+
+User-agent: OAI-SearchBot
+Allow: /
+
+Sitemap: https://gsc-sistemas.vercel.app/sitemap.xml
