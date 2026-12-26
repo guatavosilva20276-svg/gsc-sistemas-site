@@ -1,6 +1,8 @@
+# GSC Sistemas — rastreamento das páginas públicas do site.
 User-agent: *
 Allow: /
 
+# Permite a descoberta do conteúdo pela pesquisa do ChatGPT.
 User-agent: OAI-SearchBot
 Allow: /
 
