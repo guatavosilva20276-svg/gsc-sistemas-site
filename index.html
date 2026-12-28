@@ -8,6 +8,7 @@
 <meta property="og:url" content="https://gsc-sistemas.vercel.app/"><meta property="og:site_name" content="GSC Sistemas"><meta property="og:locale" content="pt_BR"><meta property="og:type" content="website">
 
 <meta name="theme-color" content="#f4f0e6">
+<link rel="preload" as="image" href="/assets/gsc-comercial/c726a8dbfc02696b00.webp" fetchpriority="high">
 <meta name="robots" content="index,follow">
 <meta name="google-site-verification" content="UmxAqe6Qj45W30AD-if1xaYdOv_JBFb4oszZhG6yACU">
 <style>
@@ -99,39 +100,12 @@ section{max-width:1320px;padding:91px 40px 0}section h2{color:var(--ink);font-si
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene-stage{transform:none!important;will-change:auto}.nicho:hover,.portfolio-arrow:active,.cta:active{transform:none}.nicho img,.portfolio-arrow,.cta,.cta2,.nicho{transition:none}}
 
 </style><style>
-/* Abertura da marca — apenas na primeira entrada da sessão. */
-.gsc-intro{display:none;position:fixed;inset:0;z-index:1000;overflow:hidden;pointer-events:none;isolation:isolate;color:#fff8ea}
-.gsc-intro-panel{position:absolute;left:0;right:0;height:50.2%;background:#263d32;will-change:transform}
-.gsc-intro-panel.top{top:0;background:radial-gradient(ellipse at 50% 100%,#496148 0,#263d32 64%)}
-.gsc-intro-panel.bottom{bottom:0;background:radial-gradient(ellipse at 50% 0%,#496148 0,#263d32 64%)}
-.gsc-intro-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;text-align:center;z-index:2;will-change:transform,opacity}
-.gsc-intro-logo{display:grid;place-items:center;width:clamp(76px,12vw,108px);aspect-ratio:1;background:#c24e26;border-radius:23%;color:#fff8ea;box-shadow:0 16px 48px #192a2260;font-size:clamp(45px,7.5vw,73px);font-weight:850;letter-spacing:-.12em;padding-right:6px;line-height:1}
-.gsc-intro-brand{font-size:clamp(24px,4vw,42px);letter-spacing:-.055em;font-weight:780;line-height:1.1}
-.gsc-intro-brand span{font-weight:450;color:#ffddaf}
-.gsc-intro-line{height:2px;width:clamp(82px,16vw,136px);background:#f5b66e;border-radius:10px;transform-origin:center;opacity:.9}
-html.gsc-opening .gsc-intro{display:block;animation:gsc-intro-end 1100ms linear both}
-html.gsc-opening .gsc-intro-panel.top{animation:gsc-top 1100ms var(--ease-out) both}
-html.gsc-opening .gsc-intro-panel.bottom{animation:gsc-bottom 1100ms var(--ease-out) both}
-html.gsc-opening .gsc-intro-content{animation:gsc-intro-content 920ms var(--ease-out) both}
-html.gsc-opening .gsc-intro-logo{animation:gsc-mark 550ms var(--ease-out) both}
-html.gsc-opening .gsc-intro-line{animation:gsc-line 450ms var(--ease-out) both}
-html.gsc-opening .hero-copy h1,html.gsc-opening .hero-copy>p,html.gsc-opening .hero-copy .actions,html.gsc-opening .hero-scene{animation:gsc-hero-enter 520ms var(--ease-out) both}
-html.gsc-opening .hero-copy h1{animation-delay:460ms}
-html.gsc-opening .hero-copy>p{animation-delay:510ms}
-html.gsc-opening .hero-copy .actions{animation-delay:560ms}
-html.gsc-opening .hero-scene{animation-delay:490ms}
-@keyframes gsc-top{0%,43%{transform:translateY(0)}100%{transform:translateY(-102%)}}
-@keyframes gsc-bottom{0%,43%{transform:translateY(0)}100%{transform:translateY(102%)}}
-@keyframes gsc-intro-content{0%{opacity:0;transform:translateY(10px)}24%,48%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-14px)}}
-@keyframes gsc-mark{from{transform:rotate(-10deg) scale(.92)}to{transform:rotate(-5deg) scale(1)}}
-@keyframes gsc-line{from{opacity:0;transform:scaleX(.12)}to{opacity:.9;transform:scaleX(1)}}
-@keyframes gsc-intro-end{0%,99%{visibility:visible}100%{visibility:hidden}}
-@keyframes gsc-hero-enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){
- html.gsc-opening .gsc-intro{display:none}
- html.gsc-opening .hero-copy h1,html.gsc-opening .hero-copy>p,html.gsc-opening .hero-copy .actions,html.gsc-opening .hero-scene{animation:none;opacity:1;transform:none}
-}
-
+/* Abertura da marca, sem bloquear a leitura nem ocultar imagens. */
+html.gsc-opening .brand-mark{animation:gsc-mark-enter 620ms var(--ease-out) both}
+html.gsc-opening .hero-copy,html.gsc-opening .hero-scene{animation:gsc-hero-enter 560ms var(--ease-out) both}
+@keyframes gsc-mark-enter{0%{transform:rotate(-8deg) scale(.87)}55%{transform:rotate(3deg) scale(1.06)}100%{transform:rotate(-3deg) scale(1)}}
+@keyframes gsc-hero-enter{from{transform:translateY(7px)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html.gsc-opening .brand-mark,html.gsc-opening .hero-copy,html.gsc-opening .hero-scene{animation:none;transform:none}}
 </style><style>
 /* Experience: movement follows the visitor, not an endless carousel. */
 .hero{position:relative;isolation:isolate}
@@ -291,43 +265,42 @@ html.gsc-opening .hero-scene{animation-delay:490ms}
 @media(prefers-reduced-motion:reduce){#portfolio .real-project:hover .project-frame,#portfolio .project-quote:active,.gsc-quick-quote:active,.card .btn:hover,.card .add:hover,.card .btn:active,.card .add:active{transform:none;transition:none}}
 @media(max-width:540px){#portfolio .real-project .project-stage{padding:8px}#portfolio .real-project .project-caption{padding:12px}#portfolio .project-quote{margin:0 10px 12px;font-size:12px}#portfolio .real-project .project-toolbar span{font-size:7px}}
 @media(max-width:380px){#portfolio .nichos{grid-template-columns:1fr}}
+</style>
+<style id="gsc-polimento-20261228">
+.header-whats{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;min-height:44px;padding:9px 12px;border:1px solid #b5c8ad;border-radius:100px;background:#dfead4;color:#263d32;font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap}
+.header-whats:hover{background:#d1e1c8}.header-whats:focus-visible{outline:3px solid #ba452e;outline-offset:3px}
+.cart-symbol{display:none}.topbar .iconbtn{min-height:44px;flex-shrink:0}.topbar .brand{min-width:0;flex-shrink:0}.drawer{overscroll-behavior:contain;max-width:100%}
+.hero-copy,.hero-scene{opacity:1;min-width:0}.hero-copy h1{overflow-wrap:normal}.hero-inner{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)}
+.hero .photo-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:1100px) and (min-width:761px){.topbar{gap:10px;padding-inline:20px}.desktop-nav{gap:12px}.desktop-nav a{font-size:13px}.header-whats-label{display:none}.header-whats{width:44px;padding:0}.hero h1{font-size:clamp(43px,6.2vw,76px)}}
+@media(max-width:960px) and (min-width:761px){.desktop-nav{display:none}.topbar #openMenu{display:block;margin-left:auto}.header-whats-label{display:inline}.header-whats{width:auto;padding:9px 12px}}
+@media(max-width:760px){
+ .topbar{gap:7px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ .topbar .brand{font-size:17px;gap:6px}.topbar .brand-mark{width:30px;height:30px}
+ .header-whats-label,.cart-label{display:none}.header-whats{width:44px;padding:0;font-size:18px}.cart-symbol{display:inline}
+ .topbar #openCart{min-width:49px;padding:8px}.topbar #openMenu{padding:8px}
+ .hero-inner{padding:38px 20px 28px;gap:28px}.hero h1{font-size:clamp(42px,10.7vw,66px);line-height:1.02;letter-spacing:-.065em}
+ .hero-scene{width:min(100%,500px);aspect-ratio:1.04;isolation:isolate}.photo-frame{inset:5% 10% 14% 8%;transform:rotate(-2deg)}
+ .scene-stage{min-width:0;transform:none!important;will-change:auto}.floating-browser{right:3%;width:52%;transform:rotate(5deg)}.floating-message{left:3%;transform:rotate(-3deg)}
+ .hero-bottom{padding-bottom:16px}.gsc-service-grid,.grid,.nichos{min-width:0}.card,.nicho,.gsc-service-link{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:400px){.topbar .brand-sub{display:none}.topbar{gap:6px}.hero-inner{padding-inline:16px}.hero .actions a{min-width:0;flex:1 1 100%}.hero h1{font-size:clamp(40px,11.2vw,48px)}.floating-message{padding:7px;gap:5px}.floating-message b{font-size:9px}.floating-message small{font-size:8px}.message-check{width:22px;height:22px;font-size:14px}#tabela .grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.header-whats{transition:none}html.gsc-opening .hero-copy,html.gsc-opening .hero-scene{animation:none;transform:none}}
 </style></head><body id="inicio">
-<div class="gsc-intro" id="gscIntro" aria-hidden="true">
-<div class="gsc-intro-panel top"></div><div class="gsc-intro-panel bottom"></div>
-<div class="gsc-intro-content"><div class="gsc-intro-logo">G.</div><div class="gsc-intro-brand">GSC <span>Sistemas</span></div><div class="gsc-intro-line"></div></div></div>
 <script>
-(()=>{
-  const root=document.documentElement,overlay=document.getElementById('gscIntro');
-  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const key='gsc-impacto-intro-seen-v1';
-  if(!overlay||motion.matches||location.hash||document.hidden)return;
-  try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}
-  let timer;
-  const finish=()=>{
-    root.classList.remove('gsc-opening');
-    clearTimeout(timer);
-    overlay.removeEventListener('animationend',end);
-    window.removeEventListener('pointerdown',finish,true);
-    window.removeEventListener('keydown',finish,true);
-    window.removeEventListener('wheel',finish,true);
-    window.removeEventListener('touchstart',finish,true);
-    window.removeEventListener('pagehide',finish);
-    motion.removeEventListener?.('change',finish);
-  };
-  const end=e=>{if(e.target===overlay&&e.animationName==='gsc-intro-end')finish()};
-  overlay.addEventListener('animationend',end);
-  for(const event of ['pointerdown','keydown','wheel','touchstart'])window.addEventListener(event,finish,{capture:true,passive:true});
-  motion.addEventListener?.('change',finish);
-  window.addEventListener('pagehide',finish,{once:true});
-  // Independent fail-safe: never keep the introduction on screen.
-  timer=setTimeout(finish,1250);
-  root.classList.add('gsc-opening');
+(()=> {
+ const root=document.documentElement,motion=matchMedia('(prefers-reduced-motion: reduce)');
+ if(motion.matches||location.hash||document.hidden)return;
+ try{if(sessionStorage.getItem('gsc-opening-v2'))return;sessionStorage.setItem('gsc-opening-v2','1')}catch(e){}
+ const events=['pointerdown','keydown','wheel','touchstart'];let timer;
+ function finish(){root.classList.remove('gsc-opening');clearTimeout(timer);events.forEach(e=>window.removeEventListener(e,finish,true));window.removeEventListener('pagehide',finish);motion.removeEventListener?.('change',finish)}
+ events.forEach(e=>window.addEventListener(e,finish,{capture:true,passive:true}));window.addEventListener('pagehide',finish,{once:true});motion.addEventListener?.('change',finish);
+ timer=setTimeout(finish,680);root.classList.add('gsc-opening');
 })();
-
 </script>
 <a class="skip" href="#principal">Ir para conteúdo</a>
 <div class="bf"><b>NATAL DA GSC SISTEMAS</b><span class="cupom">Natal GSC: 30% de desconto com NATAL30</span><span>Até 31/12/2026.</span></div>
-<nav class="topbar" aria-label="Navegação principal"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">G.</span><span>GSC<span class="brand-sub"> Sistemas</span></span></a><div class="desktop-nav"><a href="#solucoes-locais">Soluções</a><a href="#seu-projeto">Meu projeto</a><a href="#portfolio">Portfólio</a><a href="#tabela">Preços</a><a href="#contato">Contato</a></div><button class="iconbtn" id="openMenu" aria-label="Abrir menu" aria-expanded="false">Menu</button><button class="iconbtn" id="openCart" aria-label="Abrir carrinho" aria-expanded="false">Carrinho <span class="badge" id="cartCount">0</span></button></nav>
+<nav class="topbar" aria-label="Navegação principal"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">G.</span><span>GSC<span class="brand-sub"> Sistemas</span></span></a><div class="desktop-nav"><a href="#solucoes-locais">Soluções</a><a href="#seu-projeto">Meu projeto</a><a href="#portfolio">Portfólio</a><a href="#tabela">Preços</a><a href="#contato">Contato</a></div><button class="iconbtn" id="openMenu" aria-label="Abrir menu" aria-expanded="false">Menu</button><a class="header-whats" aria-label="Conversar no WhatsApp" href="https://wa.me/5562981324542?text=Boa%20tarde%21%20Vi%20a%20promo%C3%A7%C3%A3o%20de%20Natal%20da%20GSC%20Sistemas%20e%20quero%20garantir%20meus%2030%25%20com%20o%20cupom%20NATAL30." target="_blank" rel="noopener"><span aria-hidden="true">💬</span><span class="header-whats-label">WhatsApp</span></a><button class="iconbtn" id="openCart" aria-label="Abrir carrinho" aria-expanded="false"><span class="cart-label">Carrinho</span><span class="cart-symbol" aria-hidden="true">🛒</span> <span class="badge" id="cartCount">0</span></button></nav>
 <main id="principal"><header class="hero">
 <div class="hero-inner">
  <div class="hero-copy">
@@ -341,7 +314,7 @@ html.gsc-opening .hero-scene{animation-delay:490ms}
   <div class="scene-sun" aria-hidden="true"></div>
   <div class="scene-stage" id="sceneStage">
     <div class="photo-frame">
-      <img id="heroPhoto" src="/assets/gsc-comercial/c726a8dbfc02696b00.webp" width="1200" height="900" alt="Fotografia ilustrativa gerada por IA de uma empreendedora trabalhando no seu negócio" fetchpriority="high" decoding="async">
+      <img id="heroPhoto" src="/assets/gsc-comercial/c726a8dbfc02696b00.webp" width="1200" height="900" alt="Fotografia ilustrativa gerada por IA de uma empreendedora trabalhando no seu negócio" fetchpriority="high" loading="eager" decoding="auto">
       <div class="photo-shade"></div>
       <span class="photo-caption">Tecnologia para negócios reais.</span>
     </div>
@@ -473,7 +446,7 @@ html.gsc-opening .hero-scene{animation-delay:490ms}
 <div><b>Onde</b><br>Goiânia/GO e região<br>Atendimento remoto pra todo o Brasil<br>Seg a sáb, 8h–18h</div>
 <div><b>Contato</b><br>WhatsApp <a href="https://wa.me/5562981324542">(62) 98132-4542</a><br>Instagram @gscsistemas.goiania<br>GSC Sistemas — MEI — CNPJ 66.076.081/0001-11</div>
 </div><nav aria-label="Serviços em Goiânia" style="max-width:1100px;margin:24px auto 0"><b>Soluções para empresas de Goiânia e região</b><p>Desenvolvimento de sites, automações de WhatsApp, agendas online e softwares personalizados. Atendimento remoto em todo o Brasil.</p><ul style="padding-left:20px"><li><a href="/automacao-whatsapp-goiania">Automação de WhatsApp em Goiânia</a></li><li><a href="/criacao-de-sites-goiania">Criação de sites profissionais em Goiânia</a></li><li><a href="/agendamento-online-goiania">Agendamento online em Goiânia</a></li><li><a href="/desenvolvimento-de-software-goiania">Desenvolvimento de software sob medida em Goiânia</a></li></ul></nav><p style="text-align:center;margin-top:22px">Cupom NATAL30 válido até 31/12/2026.</p></footer>
-<a class="float" href="https://wa.me/5562981324542?text=Boa%20tarde%21%20Vi%20a%20promo%C3%A7%C3%A3o%20de%20Natal%20da%20GSC%20Sistemas%20e%20quero%20garantir%20meus%2030%25%20com%20o%20cupom%20NATAL30." target="_blank" rel="noopener">💬 WhatsApp</a>
+
 <div class="overlay" id="overlay"></div>
 <aside class="drawer left" id="menu"><button class="iconbtn close" data-close aria-label="Fechar menu">✕</button><div class="menu-brand"><span>G</span><div><b>GSC Sistemas</b><small>Presença digital em Goiânia</small></div></div>
 <nav class="side-nav" aria-label="Menu do site">
@@ -498,8 +471,8 @@ html.gsc-opening .hero-scene{animation-delay:490ms}
 <button class="cat" id="menuCart">Meu carrinho</button>
 <a class="menu-whats" href="https://wa.me/5562981324542?text=Boa%20tarde%21%20Vi%20o%20site%20da%20GSC%20Sistemas%20e%20quero%20um%20diagn%C3%B3stico%20gratuito." target="_blank" rel="noopener">Chamar no WhatsApp</a>
 <p class="note">GSC Sistemas — Goiânia e região<br>WhatsApp (62) 98132-4542</p></aside>
-<aside class="drawer right" id="cart"><button class="iconbtn close" data-close>✕</button><h2>🛒 Seu carrinho</h2>
-<div id="cartItems"></div><div class="total" id="cartTotal"></div>
+<aside class="drawer right" id="cart" role="dialog" aria-label="Seu carrinho" aria-modal="true"><button class="iconbtn close" data-close aria-label="Fechar carrinho">✕</button><h2>🛒 Seu carrinho</h2>
+<div id="cartItems"></div><div class="total" id="cartTotal" aria-live="polite"></div>
 <p class="note">Total soma só os valores iniciais conhecidos. Mensalidades e itens “sob consulta” são confirmados no orçamento, sem surpresa.</p>
 <button class="btn wide" id="checkout">Pedir orçamento no WhatsApp</button></aside>
 <div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-label="Demonstração de cadastro"><div class="box"><button class="iconbtn close" aria-label="Fechar cadastro" data-close style="float:right">✕</button>
@@ -530,9 +503,9 @@ $$('.cat[data-filter]').forEach(b=>b.onclick=()=>{$$('.cat[data-filter]').forEac
 const knownServices=new Map($$('.card').map(c=>[c.dataset.name,{name:c.dataset.name,price:c.dataset.price,total:c.dataset.total?parseFloat(c.dataset.total):null}]));
 let cart=[];try{const saved=JSON.parse(localStorage.getItem('gsc-cart')||'[]');if(Array.isArray(saved))cart=[...new Set(saved.filter(x=>x&&typeof x.name==='string').map(x=>x.name))].filter(n=>knownServices.has(n)).map(n=>knownServices.get(n))}catch(e){cart=[]}
 const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-function renderCart(){$('#cartCount').textContent=cart.length;const box=$('#cartItems');
+function renderCart(){$('#cartCount').textContent=cart.length;$('#openCart').setAttribute('aria-label','Abrir carrinho, '+cart.length+(cart.length===1?' serviço':' serviços'));const box=$('#cartItems');
  if(!cart.length){box.innerHTML='<div class="empty">Carrinho vazio.<br>Adicione os serviços que você quer 👇</div>';$('#cartTotal').textContent='';}
- else{box.innerHTML=cart.map((it,i)=>`<div class="cartitem"><div><b>${it.name}</b><small>${it.price}</small></div><button class="remove" data-remove="${i}" aria-label="Remover">✕</button></div>`).join('');
+ else{box.innerHTML=cart.map((it,i)=>`<div class="cartitem"><div><b>${it.name}</b><small>${it.price}</small></div><button class="remove" data-remove="${i}" aria-label="Remover serviço do carrinho">✕</button></div>`).join('');
   const total=cart.reduce((a,it)=>a+(it.total||0),0);
   $('#cartTotal').textContent=total?('Total inicial conhecido: '+fmt(total)):'Valores confirmados no orçamento';
   $$('[data-remove]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);saveCart()});}
@@ -546,7 +519,7 @@ $('#checkout').onclick=()=>{if(!cart.length){alert('Adicione pelo menos um servi
  let msg='Boa tarde! Montei meu carrinho na tabela da GSC Sistemas e quero pedir orçamento:\n\n'+cart.map(it=>'• '+it.name+' — '+it.price).join('\n');
  if(total)msg+='\n\nTotal inicial conhecido: '+fmt(total);
  msg+='\n\nQuero garantir o cupom NATAL30 (30% de desconto). Pode me passar o orçamento completo?';
- window.open('https://wa.me/5562981324542?text='+encodeURIComponent(msg),'_blank')};
+ window.open('https://wa.me/5562981324542?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')};
 renderCart();
 $('#sendCodes').onclick=()=>{const n=$('#accName').value.trim(),e=$('#accEmail').value.trim(),t=$('#accPhone').value.trim();
  if(!n||!e.includes('@')||t.replace(/\D/g,'').length<10){alert('Preencha nome, e-mail válido e celular com DDD.');return}
